@@ -75,6 +75,9 @@ function montarCsp(nonce: string, desenvolvimento: boolean): string {
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
     "frame-ancestors 'none'",
     "object-src 'none'",
+    // O painel não usa worker. Sem esta linha, o navegador aplicaria aqui o
+    // `script-src`, e o DAST reprova a política por diretiva ausente.
+    "worker-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     ...(desenvolvimento ? [] : ['upgrade-insecure-requests']),

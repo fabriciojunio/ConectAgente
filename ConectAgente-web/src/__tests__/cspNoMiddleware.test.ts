@@ -115,6 +115,11 @@ describe('a política em si', () => {
     expect(config).toContain("key: 'Cross-Origin-Resource-Policy', value: 'same-origin'");
   });
 
+  it('worker fica fechado, porque nenhuma tela usa', () => {
+    // O Supabase Realtime só cria worker com `worker: true`, que o painel não liga.
+    expect(FONTE).toContain("worker-src 'none'");
+  });
+
   it('o nonce é sorteado por requisição, e não constante', () => {
     expect(FONTE).toMatch(/crypto\.randomUUID\(\)/);
   });
