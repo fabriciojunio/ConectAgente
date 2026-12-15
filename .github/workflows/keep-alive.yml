@@ -7,9 +7,11 @@ name: Keep-alive do Supabase
 # Aconteceu em 13/10/2026: o aplicativo parou de sincronizar e nada no sistema
 # dizia o motivo, porque do lado do agente parece falta de sinal.
 #
-# Um toque por semana no endpoint REST basta para o relógio nunca chegar nos
-# sete dias. Roda às segundas de manhã, que é quando alguém está por perto se
-# der errado, e não de madrugada de domingo.
+# Um toque por semana não basta. O GitHub atrasa o agendamento em horas: o toque
+# de 16/11/2026 saiu às 21:52 UTC e o seguinte às 23:41 de 23/11, sete dias e
+# duas horas depois. O projeto já estava suspenso. Três toques por semana deixam
+# no máximo três dias entre um e outro, e um atraso ou uma falha isolada não
+# chega perto do limite.
 #
 # A alternativa era trocar de provedor. Custaria reescrever as 70 referências a
 # `auth.uid()` nas policies e a autenticação dos dois aplicativos, com risco no
@@ -18,8 +20,8 @@ name: Keep-alive do Supabase
 
 on:
   schedule:
-    # Segunda-feira, 09:00 em Brasília (12:00 UTC).
-    - cron: '0 12 * * 1'
+    # Segunda, quarta e sexta, 09:00 em Brasília (12:00 UTC).
+    - cron: '0 12 * * 1,3,5'
   workflow_dispatch: {}
   # Mudança neste arquivo roda o keep-alive na hora. Serve de prova: sem isso,
   # um erro de digitação no nome de um segredo só apareceria na segunda

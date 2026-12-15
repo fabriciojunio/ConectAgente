@@ -207,12 +207,13 @@ localmente. A tradução e a remoção dos campos locais ficam num lugar só, em
   de sete dias sem uso, e trocar para outro provedor custaria reescrever as 70
   referências a `auth.uid()` nas policies, a autenticação dos dois aplicativos
   e o substituto que as suítes de banco usam. O risco mora no RLS, que é o que
-  separa o prontuário de um agente do de outro. A suspensão é resolvida com um
-  ping semanal, que está em `.github/workflows/keep-alive.yml`, com os segredos
+  separa o prontuário de um agente do de outro. A suspensão é evitada com um
+  ping três vezes por semana, em `.github/workflows/keep-alive.yml`, com os segredos
   `SUPABASE_URL` e `SUPABASE_ANON_KEY` já configurados no repositório. A
   primeira execução respondeu HTTP 200 em 13/10/2026. O workflow também roda
   quando o próprio arquivo muda, para um erro de digitação em nome de segredo
-  aparecer na hora e não na segunda-feira seguinte.
+  aparecer na hora. Até 15/12/2026 o ping era semanal e não bastou: o GitHub
+  atrasou o agendamento, o intervalo passou de sete dias e o projeto foi suspenso.
 
 **Duas decisões de 02/11/2026, na versão 1.2.0.**
 
