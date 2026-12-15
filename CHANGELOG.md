@@ -6,6 +6,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ## [Não Lançado]
 
+### Corrigido
+
+- **O banco voltou a ser suspenso mesmo com o ping semanal.** O GitHub atrasa o
+  agendamento em horas, e entre 16/11 e 23/11/2026 o intervalo passou de sete
+  dias. O keep-alive agora roda segunda, quarta e sexta.
+
+### Segurança
+
+- cross-spawn 7.1.2, css-what 8.1.0 e minimatch 11.0.10, que fecham cinco avisos
+  de dependência (o mais grave, injeção de comando no Windows, CVSS 8.1).
+
 ## [1.3.0] - 2026-11-12
 
 ### Segurança

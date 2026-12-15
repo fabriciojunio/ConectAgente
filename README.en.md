@@ -202,7 +202,7 @@ sense locally. Translation and removal of local fields live in one place,
   without use, and moving to another provider would mean rewriting the 70
   references to `auth.uid()` in the policies, the authentication of both apps and
   the stub the database suites use. The risk lives in RLS, which is what separates
-  one agent's records from another's. Pausing is handled by a weekly ping in
+  one agent's records from another's. Pausing is handled by a ping three times a week in
   `.github/workflows/keep-alive.yml`, with the `SUPABASE_URL` and
   `SUPABASE_ANON_KEY` secrets already set in the repository.
 
