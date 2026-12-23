@@ -52,7 +52,7 @@
     "dompurify": "^3.4.18",
     "fflate": "^0.8.3",
     "browserslist": "^4.29.3",
-    "postcss-selector-parser": "^7.1.6",
+    "postcss-selector-parser": "^7.2.1",
     "@humanfs/node": "^0.17.0",
     "baseline-browser-mapping": "^2.11.28",
     "brace-expansion@1": "1.1.21",
