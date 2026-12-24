@@ -57,7 +57,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/native": "^7.1.6",
     "@supabase/supabase-js": "^2.45.4",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "date-fns": "^4.1.0",
     "expo": "~54.0.0",
     "expo-background-task": "~1.0.10",
@@ -135,6 +135,9 @@
     "minimatch@10": "11.0.10",
     "minimatch@11": "11.0.10",
     "cross-spawn": "^7.1.2",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "semver@6": "6.3.2",
+    "semver@7": "7.8.6"
   }
 }
