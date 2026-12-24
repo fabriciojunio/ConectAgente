@@ -16,6 +16,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 - cross-spawn 7.1.2, css-what 8.1.0 e minimatch 11.0.10, que fecham cinco avisos
   de dependência (o mais grave, injeção de comando no Windows, CVSS 8.1).
+- semver, axios 1.22.0, domutils 4.1.2 e postcss-selector-parser 7.1.8, que
+  fecham quatro avisos de negação de serviço e de redirecionamento de requisição.
 - A política de conteúdo do painel declara `worker-src 'none'`: nenhuma tela usa
   worker, e a varredura do ZAP reprovava a diretiva ausente.
 

@@ -50,3 +50,10 @@ reason = "glob vem de ferramenta de build e teste (Expo CLI, Metro, Jest) com pa
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2027-05-02
 reason = "minimatch vem de ferramenta de build e teste (Expo CLI, Metro, Jest, codegen do React Native) com padrão fixo; não roda no aparelho; a correção exige a major 11."
+
+# parse5 7 vem do jsdom, no ambiente de teste do Jest. A correção está só na
+# major 8, que é apenas ESM, e o jsdom daqui pede a 7.
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+ignoreUntil = 2027-04-28
+reason = "parse5 7 vem do jsdom, só nos testes, com HTML escrito por nós; a correção exige a major 8."
