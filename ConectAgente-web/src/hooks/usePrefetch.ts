@@ -13,6 +13,7 @@ import { getDashboardStats, getVisitasPorPeriodo, getVisitasPorAgente, getVisita
 import { getEstatisticasSistema, getAuditLogs, getUsuarios } from '@/services/adminService';
 import { getSolicitacoes } from '@/services/registroService';
 import { getMoradores, getEstatisticasMoradores } from '@/services/moradorService';
+import { diaLocal } from '@/lib/utils';
 
 const noop = () => {};
 
@@ -70,8 +71,8 @@ export function usePrefetch() {
       const now = new Date();
       const thirtyDaysAgo = new Date(now);
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-      const inicio = thirtyDaysAgo.toISOString().split('T')[0];
-      const fim = now.toISOString().split('T')[0];
+      const inicio = diaLocal(thirtyDaysAgo);
+      const fim = diaLocal(now);
 
       // Lista de TODAS as requests que precisam ser feitas
       const tasks: Array<Promise<unknown> | null> = [

@@ -8,6 +8,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ### Corrigido
 
+- **O período padrão do painel virava o dia às 21h.** Os últimos 30 dias eram
+  calculados em UTC; agora seguem o dia local. Dois testes que falhavam só à
+  noite pelo mesmo motivo também foram corrigidos.
 - **O banco voltou a ser suspenso mesmo com o ping semanal.** O GitHub atrasa o
   agendamento em horas, e entre 16/11 e 23/11/2026 o intervalo passou de sete
   dias. O keep-alive agora roda segunda, quarta e sexta.

@@ -22,7 +22,7 @@ import {
   getAlertasAtraso,
 } from '@/services/dashboardService';
 import { cacheGetStale } from '@/lib/cache';
-import { withTimeout } from '@/lib/utils';
+import { diaLocal, withTimeout } from '@/lib/utils';
 import { SEM_INDICADORES } from '@/services/dashboardService';
 import type {
   DashboardStats,
@@ -63,8 +63,8 @@ export default function DashboardPage() {
     const thirtyDaysAgo = new Date(now);
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-    const inicio = f.periodo_inicio ?? thirtyDaysAgo.toISOString().split('T')[0];
-    const fim = f.periodo_fim ?? now.toISOString().split('T')[0];
+    const inicio = f.periodo_inicio ?? diaLocal(thirtyDaysAgo);
+    const fim = f.periodo_fim ?? diaLocal(now);
 
     // Progressive rendering: each piece of data appears as soon as it arrives
     // instead of waiting for all 6 queries via Promise.all
