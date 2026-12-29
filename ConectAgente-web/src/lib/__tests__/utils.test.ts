@@ -117,19 +117,24 @@ describe('calcularDiasSemVisita', () => {
   });
 
   it('returns correct number of days for a past date', () => {
-    const today = new Date();
-    const fiveDaysAgo = new Date(today);
-    fiveDaysAgo.setDate(today.getDate() - 5);
-    const iso = fiveDaysAgo.toISOString().substring(0, 10);
-    // differenceInDays compares timestamps, so depending on time-of-day it may be 4 or 5
-    const result = calcularDiasSemVisita(iso);
-    expect(result).toBeGreaterThanOrEqual(4);
-    expect(result).toBeLessThanOrEqual(5);
+    const cincoDiasAtras = new Date();
+    cincoDiasAtras.setDate(cincoDiasAtras.getDate() - 5);
+    expect(calcularDiasSemVisita(diaLocal(cincoDiasAtras))).toBe(5);
   });
 
   it('returns 0 for today', () => {
-    const today = new Date().toISOString().substring(0, 10);
-    expect(calcularDiasSemVisita(today)).toBe(0);
+    expect(calcularDiasSemVisita(diaLocal())).toBe(0);
+  });
+
+  // Das 21h à meia-noite em Brasília, o dia em UTC já é o seguinte.
+  it('continua em zero à noite, quando o dia em UTC já virou', () => {
+    jest.useFakeTimers().setSystemTime(new Date(2026, 11, 28, 22, 30));
+    try {
+      expect(calcularDiasSemVisita('2026-12-28')).toBe(0);
+      expect(calcularDiasSemVisita('2026-12-23')).toBe(5);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });
 

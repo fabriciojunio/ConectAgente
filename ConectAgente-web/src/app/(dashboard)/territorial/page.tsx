@@ -9,7 +9,7 @@ import { getVisitasPorBairro } from '@/services/dashboardService';
 import { getCoberturaPorMicroarea } from '@/services/monitoramentoService';
 import type { VisitaPorBairro, CoberturaMicroarea } from '@/types';
 import { cacheGetStale } from '@/lib/cache';
-import { withTimeout } from '@/lib/utils';
+import { diaLocal, withTimeout } from '@/lib/utils';
 import { MapPin } from 'lucide-react';
 import { usePrimeiraCarga } from '@/hooks/usePrimeiraCarga';
 
@@ -48,8 +48,8 @@ export default function TerritorialPage() {
     const thirtyDaysAgo = new Date(now);
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-    const inicio = filters.periodo_inicio ?? thirtyDaysAgo.toISOString().split('T')[0];
-    const fim = filters.periodo_fim ?? now.toISOString().split('T')[0];
+    const inicio = filters.periodo_inicio ?? diaLocal(thirtyDaysAgo);
+    const fim = filters.periodo_fim ?? diaLocal(now);
 
     const done = { count: 0, total: 2 };
     const checkDone = () => { if (++done.count >= done.total) setLoading(false); };

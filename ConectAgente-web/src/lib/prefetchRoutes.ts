@@ -7,6 +7,7 @@ import { getDashboardStats, getVisitasPorPeriodo, getVisitasPorAgente, getVisita
 import { getEstatisticasSistema, getAuditLogs, getUsuarios } from '@/services/adminService';
 import { getSolicitacoes } from '@/services/registroService';
 import { getMoradores, getEstatisticasMoradores } from '@/services/moradorService';
+import { diaLocal } from './utils';
 
 const noop = () => {};
 
@@ -19,8 +20,8 @@ function getDates() {
   const thirtyDaysAgo = new Date(now);
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
   return {
-    inicio: thirtyDaysAgo.toISOString().split('T')[0],
-    fim: now.toISOString().split('T')[0],
+    inicio: diaLocal(thirtyDaysAgo),
+    fim: diaLocal(now),
   };
 }
 
