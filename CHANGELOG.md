@@ -14,6 +14,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ### Segurança
 
+- node-forge 1.5.0, que fecha três avisos de dependência (um alto). Só é usado
+  pela ferramenta de build do Expo.
 - cross-spawn 7.1.2, css-what 8.1.0 e minimatch 11.0.10, que fecham cinco avisos
   de dependência (o mais grave, injeção de comando no Windows, CVSS 8.1).
 - semver, axios 1.22.0, domutils 4.1.2 e postcss-selector-parser 7.1.8, que
