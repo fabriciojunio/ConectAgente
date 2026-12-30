@@ -17,6 +17,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ### Segurança
 
+- minimatch 11.0.31 e ua-parser-js 0.7.42 e 1.0.42, que fecham dois avisos
+  médios de dependência (consumo excessivo de processamento).
 - tar 8.2.3, que fecha três avisos de dependência (dois altos). Só é usado pela
   ferramenta de build do aplicativo.
 - node-forge 1.5.0, que fecha três avisos de dependência (um alto). Só é usado
