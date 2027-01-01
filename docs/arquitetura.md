@@ -105,8 +105,9 @@ cadastro.
    fichas de prontuário o envio é `INSERT` e, se a chave já existe, `UPDATE`
    pela chave, porque o Postgres recusa upsert que atualiza coluna que o
    usuário não pode ler.
-6. **Conflito:** a última escrita vence, pela data de atualização. Na prática
-   cada registro tem um único autor, o agente da microárea.
+6. **Conflito:** vence a última alteração que chega ao servidor; a data de
+   atualização não é comparada. Na prática cada registro tem um único autor, o
+   agente da microárea.
 
 ## Dado em repouso e em trânsito
 
